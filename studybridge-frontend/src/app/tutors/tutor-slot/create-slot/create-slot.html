@@ -1,0 +1,88 @@
+<div class="container py-4">
+  <!-- Page heading -->
+  <div class="mb-4">
+    <h2 class="fw-bold mb-2">Create Availability Slot</h2>
+    <p class="text-secondary mb-0">Add a lesson time so students can book a session with you.</p>
+  </div>
+
+  <!-- Success message -->
+  @if (message()) {
+    <div class="alert alert-success" role="status">
+      {{ message() }}
+    </div>
+  }
+
+  <!-- Error message -->
+  @if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <div class="row">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card create-slot-card shadow-sm">
+        <div class="card-body p-4">
+          <form [formGroup]="slotForm" (ngSubmit)="createSlot()">
+            <!-- Date -->
+            <div class="mb-4">
+              <label for="date" class="form-label fw-semibold"> Date </label>
+
+              <input id="date" class="form-control" type="date" formControlName="date" required />
+
+              @if (slotForm.controls.date.touched && slotForm.controls.date.invalid) {
+                <div class="text-danger small mt-2">Please select a date.</div>
+              }
+            </div>
+
+            <!-- Start time -->
+            <div class="mb-4">
+              <label for="startTime" class="form-label fw-semibold"> Start Time </label>
+
+              <input
+                id="startTime"
+                class="form-control"
+                type="time"
+                formControlName="startTime"
+                required
+              />
+
+              @if (slotForm.controls.startTime.touched && slotForm.controls.startTime.invalid) {
+                <div class="text-danger small mt-2">Please select a start time.</div>
+              }
+            </div>
+
+            <!-- Duration -->
+            <div class="mb-4">
+              <label for="durationMinutes" class="form-label fw-semibold">
+                Duration (minutes)
+              </label>
+
+              <input
+                id="durationMinutes"
+                class="form-control"
+                type="number"
+                formControlName="durationMinutes"
+                min="1"
+                required
+                placeholder="e.g. 60"
+              />
+
+              @if (
+                slotForm.controls.durationMinutes.touched &&
+                slotForm.controls.durationMinutes.invalid
+              ) {
+                <div class="text-danger small mt-2">Duration must be at least 1 minute.</div>
+              }
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100" [disabled]="slotForm.invalid">
+              Publish a Slot
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

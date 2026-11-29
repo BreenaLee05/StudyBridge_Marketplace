@@ -1,0 +1,151 @@
+<div class="container py-4">
+  <h2 class="fw-bold mb-4">Tutor Profile</h2>
+
+  <div class="row">
+    <div class="col-12 col-lg-8 col-xl-7">
+      <div class="card shadow-sm profile-card">
+        <div class="card-body p-4">
+
+          @if (hasProfile) {
+            <h3 class="h5 fw-bold mb-4">Edit Profile</h3>
+          } @else {
+            <h3 class="h5 fw-bold mb-4">Create Profile</h3>
+          }
+
+          <!-- Profile photo -->
+          <div class="mb-4">
+            @if (uploadedUrl() || loadedProfile()?.profile?.photoUrl) {
+              <div class="mb-3">
+                <img
+                  [src]="uploadedUrl() || loadedProfile()?.profile?.photoUrl"
+                  alt="Tutor profile photo"
+                  class="rounded-circle"
+                  width="120"
+                  height="120"
+                  style="object-fit: cover;"
+                />
+              </div>
+            } @else {
+              <div
+                class="rounded-circle bg-light border d-flex align-items-center justify-content-center mb-3"
+                style="width: 120px; height: 120px;"
+              >
+                <span class="text-secondary" style="font-size: 2.5rem;">👤</span>
+              </div>
+            }
+
+            <input
+              id="photo"
+              class="form-control"
+              type="file"
+              accept="image/*"
+              (change)="onFileSelected($event)"
+            />
+
+            <button
+              type="button"
+              class="btn btn-outline-primary mt-2"
+              [disabled]="!selectedPhoto || uploading()"
+              (click)="uploadPhoto()"
+            >
+              {{ uploading() ? 'Uploading...' : 'Upload Photo' }}
+            </button>
+
+          </div>
+
+          <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+            <!-- Bio -->
+            <div class="mb-4">
+              <label for="bio" class="form-label fw-semibold">
+                Enter Your Bio
+              </label>
+
+              <textarea
+                id="bio"
+                class="form-control"
+                formControlName="bio"
+                maxlength="500"
+                rows="5"
+                placeholder="Tell students about yourself and your teaching experience"
+              ></textarea>
+
+              <div class="form-text text-end">
+                {{ profileForm.controls.bio.value?.length ?? 0 }}/500 characters
+              </div>
+            </div>
+
+            <!-- Hourly rate -->
+            <div class="mb-4">
+              <label for="hourlyRate" class="form-label fw-semibold">
+                Hourly Rate ($)
+              </label>
+
+              <input
+                id="hourlyRate"
+                class="form-control"
+                type="number"
+                formControlName="hourlyRate"
+                min="5"
+                max="200"
+                placeholder="Enter your hourly rate"
+              />
+
+              <div class="form-text">
+                Set your hourly rate between $5 and $200.
+              </div>
+            </div>
+
+            <!-- Subjects -->
+            <div class="mb-4 subjects-section">
+              <p class="form-label fw-semibold mb-3">
+                Subjects You Teach
+              </p>
+
+              <div class="subjects-list" formArrayName="subjects">
+                @for (
+                  subject of tutorService.subjects();
+                  track subject._id;
+                  let i = $index
+                ) {
+                  <label
+                    class="subject-option form-check"
+                    [for]="'subject-' + subject._id"
+                  >
+                    <input
+                      class="form-check-input"
+                      [id]="'subject-' + subject._id"
+                      type="checkbox"
+                      [formControlName]="i"
+                    />
+
+                    <span class="form-check-label">
+                      {{ subject.name }}
+                    </span>
+                  </label>
+                } @empty {
+                  <p class="text-secondary small mb-0">
+                    Loading subjects, or no subjects are available.
+                  </p>
+                }
+              </div>
+            </div>
+
+            <!-- Save button -->
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="profileForm.invalid"
+            >
+              Save Profile
+            </button>
+
+            @if (showMessage) {
+              <small class="d-block mt-2">{{ message() }}</small>
+            }
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

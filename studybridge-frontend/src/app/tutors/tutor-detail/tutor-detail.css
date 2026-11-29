@@ -1,0 +1,79 @@
+/* Tutor profile and booking cards */
+.tutor-profile-card,
+.booking-card,
+.review-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+/* Profile information */
+.profile-info {
+  padding: 16px;
+  height: 100%;
+  background-color: #f8fafc;
+  border-radius: 8px;
+}
+
+/* StudyBridge primary colour */
+.tutor-profile-card .text-primary {
+  color: #527298 !important;
+}
+
+.booking-card .btn-primary {
+  color: white;
+  background-color: #527298;
+  border-color: #527298;
+}
+
+.booking-card .btn-primary:hover:not(:disabled) {
+  color: white;
+  background-color: #3d5d80;
+  border-color: #3d5d80;
+}
+
+.booking-card .btn-primary {
+  background-color: #527298;
+  border-color: #527298;
+}
+
+.booking-card .btn-primary:hover:not(:disabled) {
+  background-color: #3d5d80;
+  border-color: #3d5d80;
+}
+
+/* Review cards */
+.review-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.1);
+}
+
+.review-comment {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Form focus colour */
+.booking-card .form-select:focus {
+  border-color: #527298;
+  box-shadow: 0 0 0 0.2rem rgba(82, 114, 152, 0.15);
+}
+
+.tutor-profile-photo {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tutor-profile-photo-fallback {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #527298;
+}

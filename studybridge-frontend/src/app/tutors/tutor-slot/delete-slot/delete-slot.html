@@ -1,0 +1,14 @@
+<button
+  class="btn btn-outline-danger btn-sm"
+  [disabled]="isBooked()"
+  (click)="requestDelete()">
+  Delete
+</button>
+
+<app-confirm-dialog
+  [(open)]="showConfirm"
+  title="Delete this slot?"
+  [message]="'This permanently removes the slot on ' + (date() | date:'mediumDate') + ' at ' + startTime() + ' from your availability slots.'"
+  confirmLabel="Delete"
+  (confirmed)="onConfirmed()"
+/>

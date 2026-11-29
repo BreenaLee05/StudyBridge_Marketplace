@@ -1,0 +1,54 @@
+h2 {
+  color: #35577a;
+}
+
+.profile-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.subjects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.subject-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.subject-option .form-check-input {
+  margin-top: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.subject-option .form-check-input:checked {
+  background-color: #527298;
+  border-color: #527298;
+}
+
+.form-control:focus {
+  border-color: #527298;
+  box-shadow: 0 0 0 0.2rem rgba(82, 114, 152, 0.15);
+}
+
+.btn-primary {
+  background-color: #527298;
+  border-color: #527298;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #3d5d80;
+  border-color: #3d5d80;
+  color: white;
+}

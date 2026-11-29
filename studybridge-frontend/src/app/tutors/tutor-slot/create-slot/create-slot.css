@@ -1,0 +1,32 @@
+h2 {
+  color: #35577a;
+}
+
+.create-slot-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.form-control:focus {
+  border-color: #527298;
+  box-shadow: 0 0 0 0.2rem rgba(82, 114, 152, 0.15);
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #527298;
+  border-color: #527298;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: #fff;
+  background-color: #3d5d80;
+  border-color: #3d5d80;
+}
+
+.btn-primary:disabled {
+  color: #fff;
+  background-color: #9aadc3;
+  border-color: #9aadc3;
+}

@@ -1,0 +1,205 @@
+@if (auth.currentUser(); as user) {
+  @if (auth.isLearner() || auth.isTutor()) {
+    <div class="container py-4">
+      <div class="mb-4">
+        <h2 class="fw-bold mb-2">My Bookings</h2>
+        <p class="text-secondary mb-0">Keep track of your lesson bookings and their status.</p>
+      </div>
+
+      <!-- Total bookings -->
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card dashboard-card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <p class="text-secondary mb-2">Total Bookings</p>
+              <h3 class="display-6 fw-bold mb-0">
+                {{ dashboardService.bookings().length }}
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card dashboard-card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <p class="text-secondary mb-2">Requested</p>
+              <h3 class="display-6 fw-bold mb-0">
+                {{ dashboardService.bookingSummary().requested }}
+              </h3>
+              <span class="badge rounded-pill text-bg-warning mt-2"> Pending </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card dashboard-card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <p class="text-secondary mb-2">Confirmed</p>
+              <h3 class="display-6 fw-bold mb-0">
+                {{ dashboardService.bookingSummary().confirmed }}
+              </h3>
+              <span class="badge rounded-pill text-bg-primary mt-2"> Upcoming </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card dashboard-card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <p class="text-secondary mb-2">Completed</p>
+              <h3 class="display-6 fw-bold mb-0">
+                {{ dashboardService.bookingSummary().completed }}
+              </h3>
+              <span class="badge rounded-pill text-bg-success mt-2"> Finished </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cancelled bookings -->
+      <div class="card dashboard-card shadow-sm mb-4">
+        <div class="card-body p-4 d-flex justify-content-between align-items-center">
+          <div>
+            <h3 class="fw-semibold mb-1">Cancelled Bookings</h3>
+            <p class="text-secondary mb-0">Total bookings that have been cancelled.</p>
+          </div>
+          <span class="badge rounded-pill text-bg-danger fs-6">
+            {{ dashboardService.bookingSummary().cancelled }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Tutor-only slots -->
+      @if (auth.isTutor()) {
+        <section class="mt-5">
+          <h2 class="fw-bold mb-3">My Slots</h2>
+
+          <div class="card dashboard-card shadow-sm">
+            <div class="card-body p-4 d-flex justify-content-between align-items-center gap-3">
+              <div>
+                <h3 class="fw-semibold mb-1">Open Slots</h3>
+                <p class="text-secondary mb-0">Lesson times available for students to book.</p>
+              </div>
+              <span class="open-slots-count">
+                {{ dashboardService.openSlotsCount() }}
+              </span>
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+  } @else {
+    <div class="container py-4">
+      <!-- Admin subject catalogue -->
+      <div class="mb-4">
+        <h2 class="fw-bold mb-2">Subject Catalogue</h2>
+        <p class="text-secondary mb-0">Overview of subjects available on StudyBridge.</p>
+      </div>
+
+      <div class="card dashboard-card shadow-sm mb-5">
+        <div class="card-body p-4">
+          <p class="text-secondary mb-2">Total Subjects</p>
+          <h3 class="display-6 fw-bold mb-0">
+            {{ dashboardService.subjects().length }}
+          </h3>
+        </div>
+      </div>
+
+      @if (dashboardService.adminAnalytics(); as analytics) {
+        <div class="mb-4">
+          <h2 class="fw-bold mb-2">Analytics</h2>
+          <p class="text-secondary mb-0">Booking activity and platform performance.</p>
+        </div>
+
+        <!-- Performance metrics -->
+        <div class="row g-4 mb-5">
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card dashboard-card h-100 shadow-sm">
+              <div class="card-body p-4">
+                <p class="text-secondary mb-2">Completion Rate</p>
+                <h3 class="display-6 fw-bold mb-0">
+                  {{ analytics.completionRate | number: '1.2-2' }}%
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card dashboard-card h-100 shadow-sm">
+              <div class="card-body p-4">
+                <p class="text-secondary mb-2">Cancellation Rate</p>
+                <h3 class="display-6 fw-bold mb-0">
+                  {{ analytics.cancellationRate | number: '1.2-2' }}%
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card dashboard-card h-100 shadow-sm">
+              <div class="card-body p-4">
+                <p class="text-secondary mb-2">Estimated Revenue</p>
+                <h3 class="display-6 fw-bold mb-0">
+                  ${{ analytics.estimatedRevenue | number: '1.2-2' }}
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top subjects and tutors -->
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <section class="card dashboard-card h-100 shadow-sm">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">Top Subjects</h3>
+
+                @if (analytics.topSubjects.length > 0) {
+                  <div class="list-group list-group-flush">
+                    @for (subject of analytics.topSubjects; track subject._id) {
+                      <div
+                        class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center gap-3"
+                      >
+                        <span class="text-break"> Subject ID: {{ subject._id }} </span>
+                        <span class="badge rounded-pill text-bg-primary">
+                          {{ subject.bookingCount }} bookings
+                        </span>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <p class="text-secondary mb-0">No subject booking data available.</p>
+                }
+              </div>
+            </section>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <section class="card dashboard-card h-100 shadow-sm">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-3">Top Tutors</h3>
+
+                @if (analytics.topTutors.length > 0) {
+                  <div class="list-group list-group-flush">
+                    @for (tutor of analytics.topTutors; track tutor._id) {
+                      <div
+                        class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center gap-3"
+                      >
+                        <span class="text-break"> Tutor ID: {{ tutor._id }} </span>
+                        <span class="badge rounded-pill text-bg-success">
+                          {{ tutor.completedBookingCount }} completed
+                        </span>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <p class="text-secondary mb-0">No tutor booking data available.</p>
+                }
+              </div>
+            </section>
+          </div>
+        </div>
+      }
+    </div>
+  }
+}

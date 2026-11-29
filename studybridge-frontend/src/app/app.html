@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg studybridge-header px-4">
+  <a routerLink="/" class="studybridge-brand">📚 StudyBridge</a>
+
+    @if (auth.currentUser(); as user) {
+      <a
+      routerLink="/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >
+      Dashboard
+      </a>
+
+      @if (auth.isLearner()) {
+        <a routerLink="/tutors" routerLinkActive="active">Tutors</a>
+        <a routerLink="/my-bookings" routerLinkActive="active">Bookings</a>
+
+      }
+
+      @if (auth.isTutor()) {
+         <a routerLink="/my-sessions" routerLinkActive="active">Sessions</a>
+         <a routerLink="/my-slots" routerLinkActive="active">Slots</a>
+      }
+     
+
+      <span class="spacer"></span>
+        <span>Hi, {{ user.fullName }} ({{ user.role }})</span>
+        @if (auth.isTutor()) {
+        <a routerLink="/my-profile" routerLinkActive="active">Profile</a>
+        }
+        <button (click)="logout()">Log out</button>
+      
+      } @else {
+        <a routerLink="/register" routerLinkActive="active">Register</a>
+        <a routerLink="/login" routerLinkActive="active">Log in</a>
+      }
+  
+</nav>
+
+<main class="page-content">
+  <router-outlet />
+</main>
+
+<app-footer />

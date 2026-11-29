@@ -1,0 +1,47 @@
+h2 {
+  color: #35577a;
+}
+
+.slot-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slot-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12) !important;
+}
+
+.slot-details {
+  font-size: 0.95rem;
+}
+
+.empty-state {
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.btn-primary,
+.btn-outline-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #527298;
+  --bs-btn-border-color: #527298;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #3d5d80;
+  --bs-btn-hover-border-color: #3d5d80;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #527298;
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #527298;
+}
+
+@media (max-width: 575.98px) {
+  .slot-card .card-body {
+    padding: 1.25rem !important;
+  }
+}

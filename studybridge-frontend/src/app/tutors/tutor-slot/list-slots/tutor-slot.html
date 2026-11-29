@@ -1,0 +1,82 @@
+<div class="container py-4">
+  <!-- Page header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">My Availability Slots</h2>
+      <p class="text-secondary mb-0">Manage your lesson times and availability.</p>
+    </div>
+
+    <button type="button" class="btn btn-primary" routerLink="/tutors/slots/create-slot">
+      <span class="me-1">+</span> Create Slot
+    </button>
+  </div>
+
+  <!-- Messages -->
+  @if (message()) {
+    <div class="alert alert-success" role="status">
+      {{ message() }}
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (tutorService.mySlots().length === 0) {
+    <div class="empty-state text-center py-5 px-3">
+      <h5 class="fw-semibold mb-2">No availability slots yet</h5>
+      <p class="text-secondary mb-3">Create a slot so students can book a lesson with you.</p>
+      <button type="button" class="btn btn-outline-primary" routerLink="/tutors/slots/create-slot">
+        Create Your First Slot
+      </button>
+    </div>
+  } @else {
+    <!-- Slot cards -->
+    <div class="row g-4">
+      @for (slot of tutorService.mySlots(); track slot._id) {
+        <div class="col-12 col-md-4">
+          <article class="card slot-card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-4">
+                <h3 class="h5 fw-bold mb-0">
+                  {{ slot.date | date: 'mediumDate' }}
+                </h3>
+
+                @if (slot.isBooked) {
+                  <span class="badge rounded-pill text-bg-danger"> Booked </span>
+                } @else {
+                  <span class="badge rounded-pill text-bg-success"> Available </span>
+                }
+              </div>
+
+              <div class="slot-details mb-4">
+                <div class="d-flex justify-content-between gap-3 py-2 border-bottom">
+                  <span class="text-secondary">Start time</span>
+                  <strong>{{ slot.startTime }}</strong>
+                </div>
+
+                <div class="d-flex justify-content-between gap-3 py-2">
+                  <span class="text-secondary">Duration</span>
+                  <strong>{{ slot.durationMinutes }} minutes</strong>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end pt-2">
+                <app-delete-slot
+                  [slotId]="slot._id"
+                  [date]="slot.date"
+                  [startTime]="slot.startTime"
+                  [isBooked]="slot.isBooked"
+                  (deleted)="deleteSlot($event)"
+                />
+              </div>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  }
+</div>

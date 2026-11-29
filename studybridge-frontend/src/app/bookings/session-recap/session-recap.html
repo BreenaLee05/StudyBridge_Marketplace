@@ -1,0 +1,42 @@
+<section class="session-recap mt-3">
+  <h5 class="fw-bold mb-3">AI Session Recap</h5>
+
+  <div class="mb-3">
+    <label for="session-notes" class="form-label"> Session notes </label>
+
+    <textarea
+      id="session-notes"
+      class="form-control"
+      rows="4"
+      maxlength="3000"
+      placeholder="Summarise what you covered during the session..."
+      [ngModel]="notes()"
+      (ngModelChange)="notes.set($event)"
+      [disabled]="loading()"
+    ></textarea>
+
+    <small class="text-secondary"> {{ notes().length }}/3000 characters </small>
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-primary btn-sm w-100"
+    (click)="generateRecap()"
+    [disabled]="loading() || !notes().trim()"
+  >
+    {{ loading() ? 'Generating...' : 'Generate Recap' }}
+  </button>
+
+  @if (error()) {
+    <div class="alert alert-danger mt-3 mb-0" role="alert">
+      {{ error() }}
+    </div>
+  }
+
+  @if (recap()) {
+    <div class="bg-light border rounded p-3 mt-3">
+      <h6 class="fw-bold">Generated recap</h6>
+      <p class="mb-0">{{ recap() }}</p>
+    </div>
+  }
+</section>

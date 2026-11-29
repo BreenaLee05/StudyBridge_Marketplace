@@ -1,0 +1,15 @@
+/* My Sessions page */
+h2 {
+  color: #35577a;
+}
+
+.card {
+  border-color: #e2e4e9;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12) !important;
+}

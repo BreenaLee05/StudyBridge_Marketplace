@@ -1,0 +1,9 @@
+@if (tutors().length === 0) {
+  <p>No tutors found.</p>
+
+} @else {
+  @for (tutor of tutors(); track tutor.userId) {
+    <app-tutor-card [tutor]="tutor" (viewDetails)="loadTutorDetails($event)" />
+  }
+}
+

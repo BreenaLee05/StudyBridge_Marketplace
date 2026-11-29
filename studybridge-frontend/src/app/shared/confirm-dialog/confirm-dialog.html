@@ -1,0 +1,8 @@
+<dialog #dialogEl (close)="open.set(false)">
+    <h3>{{ title() }}</h3>
+    <p>{{ message() }}</p>
+    <div class="actions">
+        <button type="button" (click)="cancel()">Cancel</button>
+        <button type="button" class="danger" (click)="confirm()">{{ confirmLabel() }}</button>
+    </div>
+</dialog>

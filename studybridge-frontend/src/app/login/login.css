@@ -1,0 +1,18 @@
+.card {
+  border-radius: 16px;
+}
+
+.btn-primary {
+  background-color: #527298;
+  border-color: #527298;
+}
+
+.btn-primary:hover {
+  background-color: #3d5d80;
+  border-color: #3d5d80;
+}
+
+.form-control:focus {
+  border-color: #527298;
+  box-shadow: 0 0 0 0.2rem rgba(82, 114, 152, 0.15);
+}

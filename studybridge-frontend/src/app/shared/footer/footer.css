@@ -1,0 +1,29 @@
+.studybridge-footer {
+  background-color: #bec7d5;
+  color: rgb(41, 40, 40);
+  margin-top: 3rem;
+  width: 100%;
+  margin-top: auto;
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+}
+
+.footer-brand {
+  color: rgb(26, 26, 26);
+  font-weight: 700;
+}
+
+.footer-description {
+  color: rgb(41, 40, 40);
+}
+
+.studybridge-footer small {
+  color: rgb(41, 40, 40);
+}
+
+@media (max-width: 576px) {
+.studybridge-footer {
+padding: 1rem;
+text-align: center;
+}
+}

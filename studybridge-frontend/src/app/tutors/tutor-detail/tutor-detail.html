@@ -1,0 +1,208 @@
+<div class="container py-4">
+  @if (tutorService.errorMessage(); as error) {
+    <div class="alert alert-danger" role="alert">
+      {{ error }}
+    </div>
+  } @else if (tutorService.tutorDetail(); as detail) {
+    <!-- Tutor profile -->
+    <section class="card tutor-profile-card shadow-sm mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <!-- Tutor photo -->
+          @if (detail.profile.photoUrl && !photoError()) {
+            <img
+              [src]="detail.profile.photoUrl"
+              [alt]="detail.profile.fullName + '\'s profile photo'"
+              class="rounded-circle border tutor-profile-photo"
+              width="100"
+              height="100"
+              (error)="photoError.set(true)"
+            />
+          } @else {
+            <!-- Fallback: Empty person icon -->
+            <div
+              class="rounded-circle bg-light border d-flex align-items-center justify-content-center tutor-profile-photo-fallback"
+            >
+              <span class="text-secondary" style="font-size: 2.5rem">👤</span>
+            </div>
+          }
+
+          <!-- Tutor name -->
+          <h2 class="fw-bold mb-0">
+            {{ detail.profile.fullName }}
+          </h2>
+        </div>
+
+        <p class="text-secondary">
+          {{ detail.profile.bio }}
+        </p>
+
+        <div class="row g-3 mt-2">
+          <div class="col-12 col-sm-6">
+            <div class="profile-info">
+              <span class="profile-label small">Hourly rate</span>
+              <p class="fs-5 fw-semibold text-primary mb-0">${{ detail.profile.hourlyRate }}</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="profile-info">
+              <span class="profile-label small">Rating</span>
+
+              @if (detail.averageRating === null) {
+                <p class="mb-0">No ratings yet</p>
+              } @else {
+                <p class="fw-semibold mb-0">
+                  <span class="text-warning">★</span>
+                  {{ detail.averageRating | number: '1.1-1' }} stars
+                  <span class="profile-label small"> ({{ detail.reviewCount }} reviews) </span>
+                </p>
+              }
+            </div>
+          </div>
+
+          <div class="col-12">
+            <span class="text-secondary small">Subjects</span>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              @for (subject of detail.profile.subjects; track subject) {
+                <span class="badge rounded-pill text-bg-light border">
+                  {{ subject }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking section -->
+    <section class="card booking-card shadow-sm mb-5">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-2">Book a Lesson</h3>
+        <p class="text-secondary mb-4">
+          Choose an available time and the subject you'd like to learn.
+        </p>
+
+        <div class="mb-3">
+          <label for="slot" class="form-label fw-semibold"> Available time slot </label>
+
+          <select
+            id="slot"
+            class="form-select"
+            [value]="selectedSlotId()"
+            (change)="selectedSlotId.set($any($event.target).value)"
+          >
+            <option value="">-- Select a slot --</option>
+
+            @for (slot of tutorService.tutorDetail()?.availableSlots ?? []; track slot._id) {
+              <option [value]="slot._id">
+                {{ slot.date | date: 'mediumDate' }}
+                — {{ slot.startTime }} ({{ slot.durationMinutes }} minutes)
+              </option>
+            }
+          </select>
+        </div>
+
+        <!-- Session cost calculator -->
+        @if (selectedSlotId() && getSelectedSlotDuration() !== null) {
+          <div class="mb-4">
+            <app-cost-preview
+              [agreedRate]="detail.profile.hourlyRate"
+              [durationMinutes]="getSelectedSlotDuration()!"
+            />
+          </div>
+        }
+
+        <div class="mb-4">
+          <label for="subject" class="form-label fw-semibold"> Subject </label>
+
+          <select
+            id="subject"
+            class="form-select"
+            [value]="selectedSubjectName()"
+            (change)="selectedSubjectName.set($any($event.target).value)"
+          >
+            <option value="">-- Select a subject --</option>
+
+            @for (subject of detail.profile.subjects; track subject) {
+              <option [value]="subject">
+                {{ subject }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <button
+          class="btn btn-primary"
+          type="button"
+          [disabled]="!selectedSlotId() || !selectedSubjectName() || isBooking()"
+          (click)="submitBooking()"
+        >
+          {{ isBooking() ? 'Booking...' : 'Book Lesson' }}
+        </button>
+
+        @if (bookingError()) {
+          <div class="alert alert-danger mt-3 mb-0" role="alert">
+            {{ bookingError() }}
+          </div>
+        }
+
+        @if (bookingMessage()) {
+          <div class="alert alert-success mt-3 mb-0" role="status">
+            {{ bookingMessage() }}
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Reviews section -->
+    <section class="reviews-section">
+      <div class="mb-3">
+        <h3 class="fw-bold mb-1">Student Reviews</h3>
+        <p class="text-secondary mb-0">See what students think about this tutor.</p>
+      </div>
+
+      @if (detail.reviews.length === 0) {
+        <div class="alert alert-light border py-4 text-center">No reviews yet.</div>
+      } @else {
+        <div class="row g-3">
+          @for (review of detail.reviews; track $index) {
+            <div class="col-12 col-md-6">
+              <article class="card review-card h-100">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-center gap-2 flex-wrap pb-3 mb-3 border-bottom"
+                  >
+                    <span class="badge text-bg-warning"> ★ {{ review.rating }} / 5 </span>
+
+                    <small class="text-secondary">
+                      {{ review.createdDate | date: 'mediumDate' }}
+                    </small>
+                  </div>
+
+                  <div>
+                    @if (review.comment?.trim()) {
+                      <h4 class="fw-semibold">Student Review</h4>
+                      <p class="text-secondary mb-0 review-comment">
+                        {{ review.comment }}
+                      </p>
+                    } @else {
+                      <p class="text-secondary small mb-0">No written comment provided.</p>
+                    }
+                  </div>
+                </div>
+              </article>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  } @else {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary mb-3" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="text-secondary">Loading tutor...</p>
+    </div>
+  }
+</div>

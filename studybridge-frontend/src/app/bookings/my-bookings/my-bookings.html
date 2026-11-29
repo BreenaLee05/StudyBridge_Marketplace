@@ -1,0 +1,151 @@
+@if (!offlineStatus.isOnline()) {
+  <div class="offline-banner" role="status">
+    <strong>You are offline.</strong>
+
+    @if (offlineStatus.lastBookingsFetch(); as lastFetch) {
+      <span>
+        Showing previously loaded bookings from
+        {{ lastFetch | date: 'HH:mm' }}. This data may be outdated.
+      </span>
+    } @else {
+      <span> No previous successful bookings fetch has been recorded. </span>
+    }
+  </div>
+}
+
+<div class="container py-4">
+  <!-- Page heading -->
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">My Bookings</h2>
+    <p class="text-secondary mb-0">View your tutoring bookings and review completed sessions.</p>
+  </div>
+
+  <!-- Empty state -->
+  @if (dashboardService.bookings().length === 0) {
+    <div class="alert alert-light border text-center py-5">
+      <h5 class="mb-2">No bookings yet</h5>
+      <p class="text-secondary mb-0">Your tutoring bookings will appear here.</p>
+    </div>
+  } @else {
+    <!-- Responsive booking grid -->
+    <div class="row g-4">
+      @for (booking of dashboardService.bookings(); track booking._id) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card booking-card h-100 shadow-sm">
+            <div class="card-body">
+              <!-- Booking heading and status -->
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <!-- <h5 class="card-title mb-0">
+                  Booking Details
+                </h5> -->
+
+                <span
+                  class="badge rounded-pill"
+                  [class.text-bg-success]="booking.status === 'completed'"
+                  [class.text-bg-warning]="booking.status === 'requested'"
+                  [class.text-bg-primary]="booking.status === 'confirmed'"
+                  [class.text-bg-danger]="booking.status === 'cancelled'"
+                >
+                  {{ booking.status | titlecase }}
+                </span>
+              </div>
+
+              <!-- Booking information -->
+              <div class="mb-3">
+                <p class="small text-secondary mb-1">Booking ID</p>
+                <p class="text-break mb-3">{{ booking._id }}</p>
+
+                <p class="small text-secondary mb-1">Status</p>
+                <p class="mb-0 fw-semibold">
+                  {{ booking.status | titlecase }}
+                </p>
+              </div>
+
+              <!-- Cancel booking -->
+              @if (booking.status === 'requested' || booking.status === 'confirmed') {
+                <button
+                  class="btn btn-outline-danger btn-sm"
+                  (click)="bookingService.cancelSessionBooking(booking._id)"
+                >
+                  Cancel booking
+                </button>
+              }
+
+              <!-- Review completed booking -->
+              @if (booking.status === 'completed') {
+                <hr class="my-4" />
+
+                <h5 class="mb-3">Review this session</h5>
+
+                <!-- Review submitted successfully -->
+                @if (submittedReviews()[booking._id]; as review) {
+                  <div class="alert alert-success mb-0">
+                    <p class="mb-2">
+                      <strong>Your rating:</strong>
+                      {{ review.rating }}/5
+                    </p>
+
+                    @if (review.comment) {
+                      <p class="mb-0">
+                        <strong>Your comment:</strong>
+                        {{ review.comment }}
+                      </p>
+                    }
+                  </div>
+                } @else {
+                  <!-- Review form -->
+                  <div class="review-form">
+                    <div class="mb-3">
+                      <label class="form-label fw-semibold" [for]="'rating-' + booking._id">
+                        Rating (1–5)
+                      </label>
+
+                      <select
+                        class="form-select"
+                        [id]="'rating-' + booking._id"
+                        [value]="ratings()[booking._id] ?? ''"
+                        (change)="setRating(booking._id, +$any($event.target).value)"
+                      >
+                        <option value="">Select a rating</option>
+                        <option value="1">1 - Poor</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="3">3 - Good</option>
+                        <option value="4">4 - Very good</option>
+                        <option value="5">5 - Excellent</option>
+                      </select>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label fw-semibold" [for]="'comment-' + booking._id">
+                        Comment (optional)
+                      </label>
+
+                      <textarea
+                        class="form-control"
+                        [id]="'comment-' + booking._id"
+                        [value]="comments()[booking._id] ?? ''"
+                        (input)="setComment(booking._id, $any($event.target).value)"
+                        placeholder="Share your experience..."
+                        rows="4"
+                      ></textarea>
+                    </div>
+
+                    <button class="btn btn-primary" (click)="submitReview(booking._id)">
+                      Submit review
+                    </button>
+
+                    @if (reviewErrors()[booking._id]) {
+                      <div class="alert alert-danger mt-3 mb-0">
+                        {{ reviewErrors()[booking._id] }}
+                      </div>
+                    }
+                  </div>
+                }
+              }
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  }
+</div>

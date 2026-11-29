@@ -1,0 +1,90 @@
+<div class="container py-4">
+  <!-- Page heading -->
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">My Sessions</h2>
+    <p class="text-secondary mb-0">Manage your tutoring sessions and booking requests.</p>
+  </div>
+
+  <!-- Empty state -->
+  @if (dashboardService.bookings().length === 0) {
+    <div class="alert alert-light border text-center py-5">
+      <h5 class="mb-2">No sessions yet</h5>
+      <p class="text-secondary mb-0">Your tutoring sessions will appear here.</p>
+    </div>
+  } @else {
+    <!-- Responsive booking grid -->
+    <div class="row g-4">
+      @for (booking of dashboardService.bookings(); track booking._id) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body">
+              <!-- Card heading -->
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <!-- Booking status -->
+                <span
+                  class="badge rounded-pill"
+                  [class.text-bg-success]="booking.status === 'completed'"
+                  [class.text-bg-warning]="booking.status === 'requested'"
+                  [class.text-bg-primary]="booking.status === 'confirmed'"
+                  [class.text-bg-danger]="booking.status === 'cancelled'"
+                >
+                  {{ booking.status | titlecase }}
+                </span>
+              </div>
+
+              <!-- Booking information -->
+              <div class="mb-4">
+                <p class="small text-secondary mb-1">Booking ID</p>
+
+                <p class="text-break mb-3">
+                  {{ booking._id }}
+                </p>
+
+                <p class="small text-secondary mb-1">Current status</p>
+
+                <p class="mb-0 fw-semibold">
+                  {{ booking.status | titlecase }}
+                </p>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="d-flex flex-wrap gap-2">
+                @if (booking.status === 'requested') {
+                  <button
+                    class="btn btn-success btn-sm"
+                    (click)="bookingService.confirmSessionBooking(booking._id)"
+                  >
+                    Confirm
+                  </button>
+                }
+
+                @if (booking.status === 'confirmed') {
+                  <button
+                    class="btn btn-primary btn-sm"
+                    (click)="bookingService.completeSessionBooking(booking._id)"
+                  >
+                    Complete
+                  </button>
+                }
+
+                @if (booking.status === 'requested' || booking.status === 'confirmed') {
+                  <button
+                    class="btn btn-outline-danger btn-sm"
+                    (click)="bookingService.cancelSessionBooking(booking._id)"
+                  >
+                    Cancel
+                  </button>
+                }
+              </div>
+
+              <!-- AI recap: completed sessions only -->
+              @if (booking.status === 'completed') {
+                <app-session-recap [bookingId]="booking._id"> </app-session-recap>
+              }
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  }
+</div>

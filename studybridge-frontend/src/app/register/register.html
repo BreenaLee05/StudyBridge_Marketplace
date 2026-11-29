@@ -1,0 +1,80 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="fw-bold text-center mb-2">Create an Account</h2>
+          <p class="text-secondary text-center mb-4">Join StudyBridge to get started.</p>
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <!-- Full Name -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label"> Full Name </label>
+              <input
+                id="fullName"
+                type="text"
+                class="form-control"
+                formControlName="fullName"
+                placeholder="Enter your full name"
+                autocomplete="name"
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label"> Email Address </label>
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                formControlName="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label"> Password </label>
+              <input
+                id="password"
+                type="password"
+                class="form-control"
+                formControlName="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+              />
+              <div class="form-text">
+                <small
+                  >Use at least 8 characters, including uppercase and lowercase letters, a number
+                  and a special character.</small
+                >
+              </div>
+            </div>
+
+            <!-- Role -->
+            <div class="mb-4">
+              <label for="role" class="form-label"> Register as </label>
+              <select id="role" class="form-select" formControlName="role">
+                <option value="learner">Learner</option>
+                <option value="tutor">Tutor</option>
+              </select>
+            </div>
+
+            <!-- Error message -->
+            @if (errorMessage()) {
+              <div class="alert alert-danger" role="alert">
+                {{ errorMessage() }}
+              </div>
+            }
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">
+              Create Account
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

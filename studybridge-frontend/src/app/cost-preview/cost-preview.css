@@ -1,0 +1,23 @@
+.cost-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background-color: #e7efff;
+  color: #0d6efd;
+}
+
+.cost-breakdown {
+  animation: fade-in 0.2s ease-in;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

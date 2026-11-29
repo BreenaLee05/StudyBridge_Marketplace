@@ -1,0 +1,38 @@
+/* Reference: ChatGPT is used as reference for better CSS styling */
+.tutor-card {
+  border: 1px solid #e2e4e9;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tutor-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* StudyBridge primary colour */
+.tutor-card .btn-primary {
+  background-color: #527298;
+  border-color: #527298;
+}
+
+.tutor-card .btn-primary:hover {
+  background-color: #3d5d80;
+  border-color: #3d5d80;
+}
+
+.tutor-card .card-title {
+  color: #35577a;
+}
+
+.tutor-card-photo,
+.tutor-card-photo-fallback {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tutor-card-photo-fallback {
+  font-size: 1.5rem;
+}
